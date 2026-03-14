@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Applications | Job Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <h1>Manage Applications</h1>
+        <div class="nav-actions">
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/jobs}">Jobs</a>
+            <a th:href="@{/admin/users}">Users</a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="link-btn">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <p class="message success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="message error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>User</th>
+                <th>Job</th>
+                <th>Status</th>
+                <th>Applied Date</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(applications)}">
+                <td colspan="5">No applications.</td>
+            </tr>
+            <tr th:each="app : ${applications}">
+                <td th:text="${app.user.email}"></td>
+                <td th:text="${app.job.company + ' - ' + app.job.roleName}"></td>
+                <td><span class="pill" th:text="${app.status}"></span></td>
+                <td th:text="${app.appliedDate}"></td>
+                <td>
+                    <form th:action="@{'/admin/applications/' + ${app.id} + '/status'}" method="post" class="inline-form">
+                        <select name="status">
+                            <option th:each="status : ${applicationStatuses}" th:value="${status}" th:text="${status}"
+                                    th:selected="${status == app.status}"></option>
+                        </select>
+                        <button type="submit">Update</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section class="pagination" th:if="${totalPages > 0}">
+        <a th:if="${currentPage > 0}" th:href="@{/admin/applications(page=${currentPage - 1}, size=${pageSize})}">Previous</a>
+        <span>Page <strong th:text="${currentPage + 1}">1</strong> of <strong th:text="${totalPages}">1</strong></span>
+        <a th:if="${currentPage + 1 < totalPages}" th:href="@{/admin/applications(page=${currentPage + 1}, size=${pageSize})}">Next</a>
+    </section>
+</div>
+</body>
+</html>

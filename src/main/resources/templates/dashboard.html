@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Job Application Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <h1>Dashboard</h1>
+        <div class="nav-actions">
+            <a th:href="@{/user/jobs}">View Applications</a>
+            <a th:href="@{/user/jobs/add}">Add New</a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="link-btn">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <h3>Total</h3>
+            <p th:text="${totalCount}">0</p>
+        </article>
+        <article class="stat-card">
+            <h3>Applied</h3>
+            <p th:text="${appliedCount}">0</p>
+        </article>
+        <article class="stat-card">
+            <h3>Interview</h3>
+            <p th:text="${interviewCount}">0</p>
+        </article>
+        <article class="stat-card">
+            <h3>Offer</h3>
+            <p th:text="${offerCount}">0</p>
+        </article>
+        <article class="stat-card">
+            <h3>Rejected</h3>
+            <p th:text="${rejectedCount}">0</p>
+        </article>
+    </section>
+
+    <section class="recent-panel">
+        <h2>Recent Applications</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Role</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(recentApplications)}">
+                    <td colspan="4">No applications yet.</td>
+                </tr>
+                <tr th:each="app : ${recentApplications}">
+                    <td th:text="${app.companyName}"></td>
+                    <td th:text="${app.jobTitle}"></td>
+                    <td th:text="${app.applicationDate}"></td>
+                    <td><span class="pill" th:text="${app.status}"></span></td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+</div>
+</body>
+</html>

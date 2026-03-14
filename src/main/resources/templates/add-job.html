@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Job | Job Application Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell narrow">
+    <header class="topbar">
+        <h1>Add Job Application</h1>
+        <div class="nav-actions">
+            <a th:href="@{/user/dashboard}">Dashboard</a>
+            <a th:href="@{/user/jobs}">Back to List</a>
+        </div>
+    </header>
+
+    <form th:action="@{/user/jobs}" th:object="${jobApplication}" method="post" class="card-form">
+        <label for="companyName">Company Name</label>
+        <input id="companyName" type="text" th:field="*{companyName}" required>
+        <small class="field-error" th:if="${#fields.hasErrors('companyName')}" th:errors="*{companyName}"></small>
+
+        <label for="jobTitle">Job Title</label>
+        <input id="jobTitle" type="text" th:field="*{jobTitle}" required>
+        <small class="field-error" th:if="${#fields.hasErrors('jobTitle')}" th:errors="*{jobTitle}"></small>
+
+        <label for="applicationDate">Application Date</label>
+        <input id="applicationDate" type="date" th:field="*{applicationDate}" required>
+        <small class="field-error" th:if="${#fields.hasErrors('applicationDate')}" th:errors="*{applicationDate}"></small>
+
+        <label for="status">Status</label>
+        <select id="status" th:field="*{status}">
+            <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"></option>
+        </select>
+
+        <label for="notes">Notes</label>
+        <textarea id="notes" rows="4" th:field="*{notes}" placeholder="Optional notes"></textarea>
+
+        <button type="submit">Save Application</button>
+    </form>
+</div>
+</body>
+</html>

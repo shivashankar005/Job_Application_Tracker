@@ -1,0 +1,18 @@
+target/
+tools/
+
+# Local secrets / environment files
+.env
+.env.*
+!.env.example
+src/main/resources/application-local.properties
+
+# IDE/OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Dashboard | Job Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <h1>User Dashboard</h1>
+        <div class="nav-actions">
+            <a th:href="@{/jobs}">View Job Postings</a>
+            <a th:href="@{/applications}">My Applications</a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="link-btn">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <section class="stats-grid">
+        <article class="stat-card">
+            <h3>Total Applications</h3>
+            <p th:text="${totalApplications}">0</p>
+        </article>
+        <article class="stat-card">
+            <h3>Interviews</h3>
+            <p th:text="${interviewCount}">0</p>
+        </article>
+        <article class="stat-card">
+            <h3>Offers</h3>
+            <p th:text="${offerCount}">0</p>
+        </article>
+        <article class="stat-card">
+            <h3>Rejections</h3>
+            <p th:text="${rejectedCount}">0</p>
+        </article>
+    </section>
+</div>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Users | Job Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <h1>Manage Users</h1>
+        <div class="nav-actions">
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/jobs}">Jobs</a>
+            <a th:href="@{/admin/applications}">Applications</a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="link-btn">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <p class="message success" th:if="${successMessage}" th:text="${successMessage}"></p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Role</th>
+                <th>Active</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(users)}">
+                <td colspan="6">No users found.</td>
+            </tr>
+            <tr th:each="u : ${users}">
+                <td th:text="${u.id}"></td>
+                <td th:text="${u.name}"></td>
+                <td th:text="${u.email}"></td>
+                <td th:text="${u.role}"></td>
+                <td th:text="${u.active ? 'Yes' : 'No'}"></td>
+                <td>
+                    <form th:if="${u.active and u.role != 'ROLE_ADMIN'}" th:action="@{'/admin/users/' + ${u.id} + '/deactivate'}" method="post">
+                        <button type="submit" class="danger">Deactivate</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

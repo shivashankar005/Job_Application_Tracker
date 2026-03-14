@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Applications | Job Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <h1>My Applications</h1>
+        <div class="nav-actions">
+            <a th:href="@{/user/dashboard}">Dashboard</a>
+            <a th:href="@{/jobs}">View Jobs</a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="link-btn">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Status</th>
+                <th>Applied Date</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(applications)}">
+                <td colspan="4">No applications yet.</td>
+            </tr>
+            <tr th:each="app : ${applications}">
+                <td th:text="${app.job.company}"></td>
+                <td th:text="${app.job.roleName}"></td>
+                <td><span class="pill" th:text="${app.status}"></span></td>
+                <td th:text="${app.appliedDate}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>

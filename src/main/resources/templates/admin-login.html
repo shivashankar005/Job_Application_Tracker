@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login | Job Application Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="auth-container">
+    <h1>Job Application Tracker</h1>
+    <h2>Admin Login</h2>
+
+    <p class="message success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="message error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <form th:action="@{/perform_login}" method="post" class="card-form">
+        <input type="hidden" name="loginType" value="admin">
+
+        <label for="username">Admin Email</label>
+        <input id="username" name="username" type="email" placeholder="admin@jobtracker.com" required>
+
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" placeholder="Enter password" required>
+
+        <button type="submit">Login as Admin</button>
+    </form>
+
+    <p class="auth-switch">User? <a th:href="@{/user/login}">Go to user login</a></p>
+    <p class="auth-switch">No admin account? <a th:href="@{/admin/register}">Create admin account</a></p>
+</div>
+</body>
+</html>

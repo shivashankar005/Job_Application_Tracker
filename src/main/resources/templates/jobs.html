@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Postings | Job Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <h1>Available Job Postings</h1>
+        <div class="nav-actions">
+            <a th:href="@{/user/dashboard}">Dashboard</a>
+            <a th:href="@{/applications}">My Applications</a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="link-btn">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <p class="message success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="message error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Location</th>
+                <th>Description</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(jobs)}">
+                <td colspan="5">No job postings available.</td>
+            </tr>
+            <tr th:each="job : ${jobs}">
+                <td th:text="${job.company}"></td>
+                <td th:text="${job.roleName}"></td>
+                <td th:text="${job.location}"></td>
+                <td th:text="${job.description}"></td>
+                <td>
+                    <form th:action="@{/apply-job}" method="post">
+                        <input type="hidden" name="jobId" th:value="${job.id}">
+                        <button type="submit">Apply</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section class="pagination" th:if="${totalPages > 0}">
+        <a th:if="${currentPage > 0}" th:href="@{/jobs(page=${currentPage - 1},size=${pageSize})}">Previous</a>
+        <span>Page <strong th:text="${currentPage + 1}">1</strong> of <strong th:text="${totalPages}">1</strong></span>
+        <a th:if="${currentPage + 1 < totalPages}" th:href="@{/jobs(page=${currentPage + 1},size=${pageSize})}">Next</a>
+    </section>
+</div>
+</body>
+</html>

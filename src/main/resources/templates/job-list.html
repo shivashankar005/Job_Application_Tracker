@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Applications | Job Application Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/app.js}" defer></script>
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <h1>Job Applications</h1>
+        <div class="nav-actions">
+            <a th:href="@{/user/dashboard}">Dashboard</a>
+            <a th:href="@{/user/jobs/add}">Add New</a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="link-btn">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <p class="message success" th:if="${successMessage}" th:text="${successMessage}"></p>
+
+    <form class="search-form" th:action="@{/user/jobs}" method="get">
+        <input type="text" name="q" placeholder="Search company or role" th:value="${query}">
+        <select name="status">
+            <option value="">All Statuses</option>
+            <option th:each="status : ${statuses}"
+                    th:value="${status}"
+                    th:text="${status}"
+                    th:selected="${selectedStatus == status.name()}"></option>
+        </select>
+        <button type="submit">Search</button>
+    </form>
+
+    <section class="filters">
+          <a th:href="@{/user/jobs}" th:classappend="${selectedStatus == 'ALL'} ? 'active' : ''">All</a>
+        <a th:each="status : ${statuses}"
+              th:href="@{'/user/jobs/status/' + ${status}}"
+           th:text="${status}"
+           th:classappend="${selectedStatus == status.name()} ? 'active' : ''"></a>
+    </section>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Notes</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(applications)}">
+                <td colspan="6">No applications found.</td>
+            </tr>
+            <tr th:each="app : ${applications}">
+                <td th:text="${app.companyName}"></td>
+                <td th:text="${app.jobTitle}"></td>
+                <td th:text="${app.applicationDate}"></td>
+                <td>
+                    <span class="pill" th:text="${app.status}"></span>
+                </td>
+                <td th:text="${app.notes}"></td>
+                <td>
+                    <form th:action="@{'/user/jobs/' + ${app.id} + '/status'}" method="post" class="inline-form">
+                        <select name="status">
+                            <option th:each="status : ${statuses}" th:value="${status}" th:text="${status}"
+                                    th:selected="${status == app.status}"></option>
+                        </select>
+                        <button type="submit">Update</button>
+                    </form>
+
+                    <a th:href="@{'/user/jobs/' + ${app.id} + '/edit'}" class="edit-link">Edit Details</a>
+
+                    <form th:action="@{'/user/jobs/' + ${app.id} + '/delete'}" method="post" class="inline-form delete-form">
+                        <button type="submit" class="danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section class="pagination" th:if="${totalPages > 0}">
+        <a th:if="${currentPage > 0}"
+              th:href="@{/user/jobs(page=${currentPage - 1}, size=${pageSize}, q=${query}, status=${selectedStatus == 'ALL' ? null : selectedStatus})}">Previous</a>
+        <span>Page <strong th:text="${currentPage + 1}">1</strong> of <strong th:text="${totalPages}">1</strong></span>
+        <a th:if="${currentPage + 1 < totalPages}"
+              th:href="@{/user/jobs(page=${currentPage + 1}, size=${pageSize}, q=${query}, status=${selectedStatus == 'ALL' ? null : selectedStatus})}">Next</a>
+    </section>
+</div>
+</body>
+</html>

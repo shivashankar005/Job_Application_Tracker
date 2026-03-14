@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Jobs | Job Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div class="app-shell">
+    <header class="topbar">
+        <h1>Manage Job Postings</h1>
+        <div class="nav-actions">
+            <a th:href="@{/admin/dashboard}">Dashboard</a>
+            <a th:href="@{/admin/applications}">Applications</a>
+            <a th:href="@{/admin/users}">Users</a>
+            <form th:action="@{/logout}" method="post">
+                <button type="submit" class="link-btn">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <p class="message success" th:if="${successMessage}" th:text="${successMessage}"></p>
+    <p class="message error" th:if="${errorMessage}" th:text="${errorMessage}"></p>
+
+    <form th:action="@{/admin/jobs}" th:object="${jobForm}" method="post" class="card-form">
+        <h3>Create Job Posting</h3>
+        <label for="company">Company</label>
+        <input id="company" type="text" th:field="*{company}" required>
+
+        <label for="roleName">Role</label>
+        <input id="roleName" type="text" th:field="*{roleName}" required>
+
+        <label for="location">Location</label>
+        <input id="location" type="text" th:field="*{location}" required>
+
+        <label for="description">Description</label>
+        <textarea id="description" th:field="*{description}" rows="4" required></textarea>
+
+        <button type="submit">Create Job</button>
+    </form>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+            <tr>
+                <th>Company</th>
+                <th>Role</th>
+                <th>Location</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:if="${#lists.isEmpty(jobs)}">
+                <td colspan="5">No job postings.</td>
+            </tr>
+            <tr th:each="job : ${jobs}">
+                <td th:text="${job.company}"></td>
+                <td th:text="${job.roleName}"></td>
+                <td th:text="${job.location}"></td>
+                <td th:text="${job.description}"></td>
+                <td>
+                    <form th:action="@{'/admin/jobs/' + ${job.id} + '/update'}" method="post" class="card-form" style="margin-bottom:8px;">
+                        <input type="text" name="company" th:value="${job.company}" required>
+                        <input type="text" name="roleName" th:value="${job.roleName}" required>
+                        <input type="text" name="location" th:value="${job.location}" required>
+                        <textarea name="description" rows="2" required th:text="${job.description}"></textarea>
+                        <button type="submit">Update</button>
+                    </form>
+                    <form th:action="@{'/admin/jobs/' + ${job.id} + '/delete'}" method="post" class="delete-form">
+                        <button type="submit" class="danger">Delete</button>
+                    </form>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <section class="pagination" th:if="${totalPages > 0}">
+        <a th:if="${currentPage > 0}" th:href="@{/admin/jobs(page=${currentPage - 1}, size=${pageSize})}">Previous</a>
+        <span>Page <strong th:text="${currentPage + 1}">1</strong> of <strong th:text="${totalPages}">1</strong></span>
+        <a th:if="${currentPage + 1 < totalPages}" th:href="@{/admin/jobs(page=${currentPage + 1}, size=${pageSize})}">Next</a>
+    </section>
+</div>
+</body>
+</html>
